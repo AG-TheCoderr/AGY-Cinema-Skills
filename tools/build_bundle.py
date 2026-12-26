@@ -28,7 +28,7 @@ for folder in sorted((ROOT / "skills").iterdir()):
 assert len(paths) == len(set(paths)) and all(p.is_file() for p in paths)
 parts = [
     "# AGY Cinema Skills — portable bundle\n",
-    "All seventeen skill entrypoints and relevant references follow. Start with Master Director "
+    "All eighteen skill entrypoints and relevant references follow. Start with Master Director "
     "for a full visual sequence or select an appropriate department for narrow tasks. "
     "Internal links refer to sections identified by their repository paths below. "
     "Apply only relevant stages and record coverage; do not assume the client retained "

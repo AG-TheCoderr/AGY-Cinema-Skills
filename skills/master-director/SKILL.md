@@ -1,6 +1,6 @@
 ---
 name: master-director
-description: "Coordinate full cinematic direction for any visual style: story, identity, personality, acting, continuity, camera, temporal pacing, color, visual effects, voice, stitching and editing; compile shot plans or edit supplied clips when supported."
+description: "Coordinate full cinematic direction for any visual style: story, identity, personality, acting, continuity, camera, temporal pacing, frame animation, color, visual effects, voice, stitching and editing; compile shot plans or edit supplied clips when supported."
 ---
 # Master Director
 
@@ -21,6 +21,7 @@ Read each applicable sibling `SKILL.md` by path, then the references linked in t
 | Acting | [naturalistic-character-director](../naturalistic-character-director/SKILL.md) | Distinct intentions, cues and emotional carryover |
 | World and motion | [continuity-director](../continuity-director/SKILL.md), [action-motion-director](../action-motion-director/SKILL.md) | Shared timeline/positions, gestures, prop states, paths |
 | Temporal pacing | [temporal-pacing-director](../temporal-pacing-director/SKILL.md) | Beat duration, speed/hold choices, pose cadence vs output FPS, source-to-destination timing and cue remapping |
+| Frame animation | [frame-animation-director](../frame-animation-director/SKILL.md) | Authored pose exposure/spacing, body weight/contact and independent layer cadence when requested |
 | Cinematography | [cinematography-director](../cinematography-director/SKILL.md) | Scene-motivated camera/optics, lighting and focus (advanced decision guide when choices matter) |
 | Composition | [composition-director](../composition-director/SKILL.md) | Subject hierarchy, eye path, focus and geometry |
 | Camera choreography | [camera-motion-director](../camera-motion-director/SKILL.md) | Start/end poses, travel, rotation, speed and motivation |
@@ -35,7 +36,7 @@ The stages are a dependency graph, not a rigid chronological script. Story, iden
 Resolve the requested style using [style profiles and catalog](references/style-profiles.md) when relevant. Select the base medium and explicitly chosen aesthetic/world/capture/direction/technique/presentation axes; read only exact selected profile files (not every suggestion). Record profile IDs, loaded/missing paths and shot scope; an optical or post effect is not implied by another style. Pass a compact style contract to all departments and retain explicit user constraints. Read [handoff contract](references/scene-contract.md) for multi-shot work. Read [generator adaptation](references/generator-adaptation.md) when preparing generation. Re-run affected earlier stages when a later decision changes geometry, timing or character state. For example, do not add a side strike in the edit when the world path was frontal.
 
 ## Verification gate
-Validate causal story, stable identity/version and personality/knowledge state, emotional and physical carryover, exact cut-to-cut world paths, eyelines, action/contact timing, camera feasibility and FOV, temporal treatment and distinct pose/output rate, event/cue remapping, effect phase/anchor continuity, source-to-destination seam and audio mapping, color continuity, composition, audio speaker attribution, and style consistency (chosen profile scope, stable medium, negative constraints and no unselected effects). A deliberate contradiction needs explicit narrative motivation. A missing file is not a pass. Use the [quality fixtures](references/quality-gates.md); report any unresolved issue. Verify actual media only when available. No guarantee of model compliance.
+Validate causal story, stable identity/version and personality/knowledge state, emotional and physical carryover, exact cut-to-cut world paths, eyelines, action/contact timing, camera feasibility and FOV, temporal treatment and distinct pose/output rate, event/cue remapping, pose identity/contact/weight and layer cadence when applicable, effect phase/anchor continuity, source-to-destination seam and audio mapping, color continuity, composition, audio speaker attribution, and style consistency (chosen profile scope, stable medium, negative constraints and no unselected effects). A deliberate contradiction needs explicit narrative motivation. A missing file is not a pass. Use the [quality fixtures](references/quality-gates.md); report any unresolved issue. Verify actual media only when available. No guarantee of model compliance.
 
 ## Deliver
 Default to clean creative output: a scene or shot list with precise, ready-to-use prompts, dialogue separate from narrator, and a brief continuity handoff. Include detailed scene ledger or coverage table when requested or when needed to execute reliably. No boilerplate or verbose reasoning. Reference supported assets/controls only. For a single image, omit motion/audio/edit timing unless useful. For a multi-shot video use explicit timestamps and one primary camera move per shot by default.

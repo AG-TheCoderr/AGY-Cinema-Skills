@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==17
+assert len(skills)==18
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,12 +75,12 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==140 and len(set(markers))==140
+ assert len(markers)==142 and len(set(markers))==142
  assert sum("/references/styles/" in x for x in markers)==100
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==42 and len(set(marks))==42
+ assert len(marks)==44 and len(set(marks))==44
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
@@ -179,3 +179,24 @@ assert map_event(Fraction(3))==2
 assert [Fraction(s[3]-s[2],s[1]-s[0]) for s in segments]==[1,2,Fraction(1,2)]
 assert segments[-1][1]==segments[-1][3]==4
 print("PASS: temporal fixtures — pose cadence, unchanged delivery duration, retime boundaries and intermediate cue mapping.")
+
+# Mixed exposure chart fixture: an authored held pose is not a dropped playback frame.
+exposures=[(0,4),(4,6),(6,8),(8,10),(10,11),(11,12),(12,13),(13,14),(14,16),(16,18),(18,21),(21,24)]
+assert all(lo<hi for lo,hi in exposures)
+assert all(a[1]==b[0] for a,b in zip(exposures,exposures[1:]))
+body={f:pose for pose,(lo,hi) in enumerate(exposures) for f in range(lo,hi)}
+assert set(body)==set(range(24)) and len(set(body.values()))==12
+assert body[0]==body[3] and body[10]!=body[11]
+camera={f:f for f in range(24)}
+assert len(set(camera.values()))==24 and set(camera)==set(body)
+# Synthetic vertical grip anchor positions; table detachment begins at 10.
+mug=[0.0]*10+[0.005,0.02,0.05,0.095,0.14,0.14,0.18,0.18,0.195,0.195,0.195,0.2,0.2,0.2]
+def contact_ok(hand,object_height,first,last):
+ return all(abs(hand[i]-object_height[i])<1e-9 for i in range(first,last))
+hand=[.3,.3,.3,.3,.22,.22,.11,.11]+mug[8:]
+assert all(y==0 for y in mug[:10]) and mug[10]>0
+assert contact_ok(hand,mug,8,24)
+bad_hand=hand.copy()
+bad_hand[12]+=.1
+assert not contact_ok(bad_hand,mug,8,24)
+print("PASS: frame animation — 24-frame exact exposures, independent layer cadence and synthetic grip alignment.")
