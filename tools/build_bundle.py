@@ -19,7 +19,7 @@ if args.output is None:
     parser.error("--output is required unless --list-styles is used")
 
 chosen = set(args.style or catalog)
-paths = [master / "SKILL.md", *sorted((master / "references").glob("*.md")),
+paths = [ROOT / "START-HERE.md", ROOT / "AGENTS.md", master / "SKILL.md", *sorted((master / "references").glob("*.md")),
          *[catalog[key] for key in sorted(chosen)]]
 for folder in sorted((ROOT / "skills").iterdir()):
     if folder == master or not folder.is_dir():
@@ -28,7 +28,7 @@ for folder in sorted((ROOT / "skills").iterdir()):
 assert len(paths) == len(set(paths)) and all(p.is_file() for p in paths)
 parts = [
     "# AGY Cinema Skills — portable bundle\n",
-    "All twenty skill entrypoints and relevant references follow. Start with Master Director "
+    "Activation guide, repository instructions, all twenty skill entrypoints and relevant references follow. Read START-HERE.md and AGENTS.md, then Master Director "
     "for a full visual sequence or select an appropriate department for narrow tasks. "
     "Internal links refer to sections identified by their repository paths below. "
     "Apply only relevant stages and record coverage; do not assume the client retained "

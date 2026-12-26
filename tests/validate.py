@@ -75,13 +75,15 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==147 and len(set(markers))==147
+ assert len(markers)==149 and len(set(markers))==149
  assert sum("/references/styles/" in x for x in markers)==100
+ assert markers[:3]==["START-HERE.md","AGENTS.md","skills/master-director/SKILL.md"]
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==49 and len(set(marks))==49
+ assert len(marks)==51 and len(set(marks))==51
  assert all(str(p.relative_to(root)) in marks for p in skills)
+ assert marks[:3]==["START-HERE.md","AGENTS.md","skills/master-director/SKILL.md"]
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
  assert any(x.endswith("/atmospheric-slow-cinema.md") for x in marks)
@@ -303,3 +305,15 @@ assert not allowed_delta("S001.O004",visitor,{**visitor,"status":"active"},[],1)
 arrival={"target":"S001.O004","start":2,"end":3,"fields":["status"]}
 assert allowed_delta("S001.O004",visitor,{**visitor,"status":"active"},[arrival],2)
 print("PASS: scene-scoped IDs, persistent aliases, planned arrivals and event-scoped field changes.")
+
+# Entry-point routing: all consumers can find activation through the repository or bundle.
+start=(root/"START-HERE.md").read_text()
+readme=(root/"README.md").read_text()
+agents=(root/"AGENTS.md").read_text()
+assert "(START-HERE.md)" in readme and "(START-HERE.md)" in agents
+assert "(../../START-HERE.md)" in master
+assert "(skills/master-director/SKILL.md)" in start and "(AGENTS.md)" in start
+assert "Step 0: scene manifest" in start and "coverage line" in start
+assert "unavailable" in start and "N/A" in start
+assert "unless the user explicitly changes it" in start
+print("PASS: activation entrypoint in README, AGENTS, master and portable bundles.")

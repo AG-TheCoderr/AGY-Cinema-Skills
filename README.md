@@ -2,7 +2,9 @@
 
 A style-independent AI storytelling and filmmaking toolkit, adapted and reorganized from the supplied AI Cinema & Storytelling Skills pack. Twenty modular skills share one directing workflow so shots, character behavior, voice, composition, physical space and edits agree.
 
-**Start here: [Master Director](skills/master-director/SKILL.md)** · [Story writing](skills/master-storyteller/SKILL.md)
+**AI agents and creators: [START HERE → Activate the workflow](START-HERE.md)** · [Master Director](skills/master-director/SKILL.md) · [Story writing](skills/master-storyteller/SKILL.md)
+
+When this repository is supplied as a filmmaking skill pack, begin by reading START-HERE.md, AGENTS.md and Master Director. Use the applicable skills as the default production workflow for that project, maintain scene state and verify each clip; follow the user's explicit creative overrides. Access must be real: a link alone cannot force an AI to read the repository.
 
 ## Skill library
 - [Action Motion Director](skills/action-motion-director/SKILL.md)
@@ -31,7 +33,7 @@ Each department keeps its reference files inside its skill, without a second dup
 ## Use
 Keep the entire `skills/` directory together when importing into an Agent Skills-compatible tool. Select or invoke `master-director` for complete video direction, or an individual skill for a narrow task. For general AI chats or Gemini, provide the files as accessible context and explicitly ask:
 
-> Load skills/master-director/SKILL.md, follow its orchestration contract and read the referenced department skills from this repository. Use my requested visual style; track loaded/missing stages and check continuity before delivering the final prompt or shot plan.
+> Activate AGY Cinema Skills for this project. Follow START-HERE.md and AGENTS.md, read Master Director and the applicable department/style files. Maintain the scene manifest, causal state and coverage record, verify actual clips when available, and continue this workflow unless I explicitly override it.
 
 A link alone does not guarantee repository access, skill discovery or instruction adherence. This is portable Markdown guidance, not a verified integration with any vendor's generation engine. Private repos require access; upload a ZIP or relevant files to a client that cannot read the repository.
 

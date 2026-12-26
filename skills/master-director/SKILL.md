@@ -5,6 +5,7 @@ description: "Coordinate full cinematic direction for any visual style: story, i
 # Master Director
 
 # Orchestration contract
+Read [START-HERE](../../START-HERE.md) when activating the suite from a repository or bundle. Treat this as the ongoing project workflow unless the user explicitly changes it, not as a permanent cross-project setting. Carry a compact project snapshot and coverage record between accepted shots; when context is missing, reload the relevant files. Never invent access or verification.
 Use for cinematic images, multi-shot sequences, visual storytelling, animation and AI video direction. For prose only, use master-storyteller instead. Visual style is an input, not a constraint; no Roblox, anime, realism, game-era or other style unless requested or clearly established. Default to the user's existing aesthetic; otherwise specify a neutral assumption.
 
 ## Start
