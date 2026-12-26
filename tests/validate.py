@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==19
+assert len(skills)==20
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,12 +75,12 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==144 and len(set(markers))==144
+ assert len(markers)==147 and len(set(markers))==147
  assert sum("/references/styles/" in x for x in markers)==100
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==46 and len(set(marks))==46
+ assert len(marks)==49 and len(set(marks))==49
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
@@ -224,3 +224,82 @@ assert handoff_ok(left,right)
 assert not handoff_ok(left,{**right,"props":("P-B","P-A")})
 assert not handoff_ok(left,{**right,"past_events":("C1","C1")})
 print("PASS: combat choreography contract — overlapping actor tracks, shared contact, sync and world handoff.")
+
+# Spatial persistence fixture: visibility is not existence.
+def world_ok(before,after,events):
+ def unique(states): return len({s["id"] for s in states})==len(states)
+ if not unique(before) or not unique(after): return False
+ a={s["id"]:s for s in before}; b={s["id"]:s for s in after}
+ for entity_id in a.keys()|b.keys():
+  if entity_id not in a:
+   if (entity_id,"introduce") not in events: return False
+  elif entity_id not in b:
+   if (entity_id,"retire") not in events: return False
+  elif a[entity_id]["pos"]!=b[entity_id]["pos"] and (entity_id,"move") not in events:
+   return False
+ return True
+mug={"id":"MUG-01","pos":(1,.8,2),"visibility":"visible"}
+off={**mug,"visibility":"offscreen"}; on={**off,"visibility":"visible"}
+assert world_ok([mug],[off],set()) and world_ok([off],[on],set())
+assert not world_ok([mug],[],set())
+assert not world_ok([mug],[mug,{**mug}],set())
+assert not world_ok([mug],[mug,{"id":"MUG-02","pos":(0,0,0)}],set())
+assert not world_ok([off],[{**on,"pos":(9,.8,2)}],set())
+assert world_ok([mug],[{**mug,"pos":(1,1.2,2)}],{("MUG-01","move")})
+# Ray from (x,z)=(0,0) to stationary mug at (0,4) intersects pillar x[-.3,.3],z[1,2].
+def ray_blocked(camera,target):
+ dx=target[0]-camera[0]; dz=target[1]-camera[1]
+ return any(-.3<=camera[0]+dx*t/100<=.3 and 1<=camera[1]+dz*t/100<=2 for t in range(101))
+assert ray_blocked((0,0),(0,4)) # pan changes aim, not camera center/line-of-sight
+assert not ray_blocked((3,0),(0,4)) # truck changes actual ray
+# Simple unsupported object example under ideal gravity (no drag), support plane y>=0.
+def free_height(y,v,t,g=9.81):
+ return y+v*t-.5*g*t*t
+assert 0<free_height(1,0,.25)<1
+assert free_height(1,0,.5)<0 # solver/plan must resolve floor contact before continuing
+print("PASS: spatial fixtures — entity persistence, duplicates, causal movement, occlusion and support.")
+
+# User-reported umbrella case: preserve count, articulation, height and parent.
+open_umbrella={"id":"UMB-01","pos":(1,2,2),"state":"open","holder":"CHAR-01","anchor":"hand","relative_height":1.0}
+def umbrella_ok(before,after,events):
+ if len(before)!=1 or len(after)!=1 or before[0]["id"]!=after[0]["id"]:
+  return False
+ a,b=before[0],after[0]
+ for key in ("state","holder","anchor","relative_height"):
+  if a[key]!=b[key] and (a["id"],key) not in events:return False
+ return world_ok(before,after,events)
+assert umbrella_ok([open_umbrella],[{**open_umbrella,"visibility":"partially-occluded"}],set())
+closed={**open_umbrella,"state":"closed","pos":(1,.6,2),"relative_height":-.4}
+assert not umbrella_ok([open_umbrella],[open_umbrella,{**closed,"id":"UMB-02"}],set())
+assert not umbrella_ok([open_umbrella],[closed],set())
+assert umbrella_ok([open_umbrella],[closed],{("UMB-01","state"),("UMB-01","relative_height"),("UMB-01","move")})
+print("PASS: umbrella continuity — same entity, count, state, attachment and causal lowering.")
+
+# Mandatory scene-local IDs with persistent identities and field-level event permissions.
+manifest={"S001.O003":{"persistent_id":"UMB-01","state":"open","holder":"CHAR-01","cloth_sway":0,"status":"active"},
+ "S002.O003":{"persistent_id":"CUP-02","state":"intact","status":"active"},
+ "S001.O004":{"persistent_id":"VISITOR-01","status":"planned","origin":"door"}}
+def allowed_delta(local_id,before,after,events,world_t):
+ if not (set(before)==set(after)): return False # schema change is a manifest revision
+ changed={k for k in before if before[k]!=after[k]}
+ permitted=set()
+ for event in events:
+  if event["target"]==local_id and event["start"]<=world_t<event["end"]:
+   permitted.update(event["fields"])
+ return changed<=permitted and "persistent_id" not in changed
+u=manifest["S001.O003"]
+assert manifest["S002.O003"]["persistent_id"]!=u["persistent_id"]
+carried={**u}
+assert carried["persistent_id"]=="UMB-01" # alias S002.O008 after scene handoff
+wind={"target":"S001.O003","start":0,"end":4,"fields":["cloth_sway"]}
+assert allowed_delta("S001.O003",u,{**u,"cloth_sway":0.2},[wind],1)
+assert not allowed_delta("S001.O003",u,{**u,"state":"closed"},[wind],1)
+assert not allowed_delta("S002.O003",manifest["S002.O003"],{**manifest["S002.O003"],"state":"broken"},[wind],1)
+close={"target":"S001.O003","start":5,"end":6,"fields":["state"]}
+assert not allowed_delta("S001.O003",u,{**u,"state":"closed"},[close],4)
+assert allowed_delta("S001.O003",u,{**u,"state":"closed"},[close],5)
+visitor=manifest["S001.O004"]
+assert not allowed_delta("S001.O004",visitor,{**visitor,"status":"active"},[],1)
+arrival={"target":"S001.O004","start":2,"end":3,"fields":["status"]}
+assert allowed_delta("S001.O004",visitor,{**visitor,"status":"active"},[arrival],2)
+print("PASS: scene-scoped IDs, persistent aliases, planned arrivals and event-scoped field changes.")

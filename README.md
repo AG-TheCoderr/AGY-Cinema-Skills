@@ -1,6 +1,6 @@
 # AGY Cinema Skills
 
-A style-independent AI storytelling and filmmaking toolkit, adapted and reorganized from the supplied AI Cinema & Storytelling Skills pack. Nineteen modular skills share one directing workflow so shots, character behavior, voice, composition, physical space and edits agree.
+A style-independent AI storytelling and filmmaking toolkit, adapted and reorganized from the supplied AI Cinema & Storytelling Skills pack. Twenty modular skills share one directing workflow so shots, character behavior, voice, composition, physical space and edits agree.
 
 **Start here: [Master Director](skills/master-director/SKILL.md)** · [Story writing](skills/master-storyteller/SKILL.md)
 
@@ -20,6 +20,7 @@ A style-independent AI storytelling and filmmaking toolkit, adapted and reorgani
 - [Master Storyteller](skills/master-storyteller/SKILL.md)
 - [Naturalistic Character Director](skills/naturalistic-character-director/SKILL.md)
 - [Personality & Continuity Director](skills/personality-continuity-director/SKILL.md)
+- [Spatial Physics Director](skills/spatial-physics-director/SKILL.md)
 - [Temporal Pacing Director](skills/temporal-pacing-director/SKILL.md)
 - [VFX & Particle Effects Director](skills/vfx-effects-director/SKILL.md)
 - [Video Stitching Director](skills/video-stitching-director/SKILL.md)
@@ -34,11 +35,12 @@ Keep the entire `skills/` directory together when importing into an Agent Skills
 
 A link alone does not guarantee repository access, skill discovery or instruction adherence. This is portable Markdown guidance, not a verified integration with any vendor's generation engine. Private repos require access; upload a ZIP or relevant files to a client that cannot read the repository.
 
-For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once, including the expanded style library. To reduce context usage, include only selected detailed styles: `python3 tools/build_bundle.py --output cinema-skills.md --style folk-horror-daylight-dread --style atmospheric-slow-cinema`. All 19 departments and the seven base profiles remain included. Use `--list-styles` to see IDs. A client may still truncate or ignore context; request a coverage report.
+For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once, including the expanded style library. To reduce context usage, include only selected detailed styles: `python3 tools/build_bundle.py --output cinema-skills.md --style folk-horror-daylight-dread --style atmospheric-slow-cinema`. All 20 departments and the seven base profiles remain included. Use `--list-styles` to see IDs. A client may still truncate or ignore context; request a coverage report.
 
 ## Advanced workflows
 - **Generated clip assembly:** inspect overlap, remove only duplicated timeline material, preserve speech and effect timing, output a reversible EDL.
 - **Character bibles:** define stable physical details, background and reference anchors separately from personality, knowledge and emotional state.
+- **[Spatial physics](skills/spatial-physics-director/SKILL.md):** mandatory scene manifest, scene-local/persistent ID mapping, event-driven state, no uncaused pop-in or disappearance, camera-independent world state, real-world physics by default.
 - **[Combat choreography](skills/combat-choreography-director/SKILL.md):** overlapping fictional actor tracks, visual speed variation, shared clash events, consistent characters and props across cuts.
 - **[Frame animation](skills/frame-animation-director/SKILL.md):** expressive authored poses, exposure sheets, weight and contact, layered cadence and animation craft.
 - **[Temporal pacing](skills/temporal-pacing-director/SKILL.md):** motivated speed, pose cadence on ones/twos/threes, hold/smear/skip decisions, time maps and remapped sound/effects.
