@@ -9,3 +9,13 @@ Review story causality and distinct voice; do not use wording matches alone.
 7. Story: compare before/after line: exposition disguised as speech versus context-specific dialogue; character never knows an unrevealed secret.
 
 A plan may pass geometry and attribution checks without proof of render quality. Actual generation must be independently reviewed for warping, identity, timing, speech and continuity.
+
+## Advanced workflow fixtures
+8. Stitching: A [0,120), B [0,96), duplicate A [102,120)=B [0,18), 24fps. Keep A plus B [18,96); 198 frames, 8.25s, 0.75s removed once. Normal playback plus frame-step/audio seam and decoded export duration are needed to claim actual repair. Similar but distinct static shot is not duplicate. Preserve intentional replay. At 48 kHz/24 fps, 18 frames=36000 samples.
+9. Identity: same entity rotates; scar on anatomical left stays left even if screen side changes. Wardrobe removed at a documented scene remains removed. New identity revision requires a story cause; unexpected face/feature drift fails.
+10. Personality: cautious protective caretaker hears of a rescue only after a witness tells them; gratitude may coexist with caution, sudden unconditional trust needs cause. Keep private facts, voice and emotional carryover scoped by entity and scene.
+11. Grade: a red scarf in two angles under the same light keeps comparable hue/look anchor, not necessarily same average brightness. A daylight-to-tungsten move has motivated color variation. PS2 + Folk Horror Daylight Dread + Atmospheric Slow Cinema uses PS2 texture, bright daylight and slow cadence; no CRT. If CRT explicitly chosen only for shot 2, keep grade, geography, character, action and sound consistent; do not add public-access studio lighting or broadcast hiss automatically.
+12. VFX: lantern cue at 24fps release frame 36; cut at 45 preserves propagation [37,54) and anchor/effect age, not a second burst. Behind-pillar particles remain occluded. Audio peak remains attached to release even after trims.
+13. Camera: for hypothetical 36 mm horizontal active sensor, fixed camera 35→70 mm changes FOV ~54.4°→28.8°, not perspective; retreat 3→6m while 35→70 keeps f/z constant and changes background scale. Fixed-position pan cannot reveal an actually occluded object; move laterally or cut. Review starts/midpoints/ends, not only a hero still.
+
+Apply tests to actual output when accessible. Repository fixture math verifies contracts, not AI adherence, rendered grading or edited media.

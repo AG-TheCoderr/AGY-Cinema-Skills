@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==11
+assert len(skills)==16
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,12 +75,12 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==130 and len(set(markers))==130
+ assert len(markers)==138 and len(set(markers))==138
  assert sum("/references/styles/" in x for x in markers)==100
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==32 and len(set(marks))==32
+ assert len(marks)==40 and len(set(marks))==40
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
@@ -91,3 +91,66 @@ with tempfile.TemporaryDirectory() as temp:
  invalid=subprocess.run(cmd+["--style","not-a-style"],capture_output=True)
  assert invalid.returncode!=0
 print("PASS: 100 style files, ten categories, link routing, explicit axes, full/selective bundle and no implicit CRT.")
+
+# Advanced workflows: deterministic contracts, not media-render or AI-adherence claims.
+advanced=json.loads((root/"tests/advanced-fixtures.json").read_text())
+s=advanced["stitching"]
+def span(r):
+ assert r[0] <= r[1]
+ return r[1]-r[0]
+a,b=s["source_ranges"]
+keep_a,keep_b=s["keep_ranges"]
+o1,o2=s["overlap"]
+assert span(o1)==span(o2)==18
+assert keep_a==a and keep_b[0]==o2[1] and keep_b[1]==b[1]
+result=span(keep_a)+span(keep_b)
+assert result==s["expected_frames"]==198 and result/s["fps"]==8.25
+assert span(a)+span(b)-result==18
+assert span(o2)*s["sample_rate"]//s["fps"]==36000
+def valid_stitch(expected_original_frames,kept_frames,duplicate_frames):
+ return sum(expected_original_frames)-sum(kept_frames)==duplicate_frames
+assert valid_stitch([120,96],[120,78],18)
+assert not valid_stitch([120,96],[102,78],18)
+assert valid_stitch([120,96],[120,96],0) # distinct shots or intentional replay
+
+i=advanced["identity"]
+def identity_ok(previous,next_state):
+ return previous["entity_id"]==next_state["entity_id"] and (
+  (previous["revision"]==next_state["revision"] and previous["scar_side"]==next_state["scar_side"])
+  or (next_state["revision"]>previous["revision"] and bool(next_state.get("change_cause"))))
+assert identity_ok(i["before"],i["good"])
+assert not identity_ok(i["before"],i["bad"])
+assert i["good"]["screen_side"]!=i["before"]["screen_side"]
+
+p=advanced["personality"]
+def state_ok(state):
+ return set(state["used_facts"]).issubset(state["known_facts"]) and (
+  state["trust_before"]==state["trust_after"] or bool(state.get("trust_cause")))
+assert state_ok(p["good"]) and not state_ok(p["bad"])
+
+c=advanced["grading"]
+def grade_ok(a,b):
+ return a["lighting_anchor"]!=b["lighting_anchor"] or (
+   a["look_id"]==b["look_id"] and a["scarf_hue"]==b["scarf_hue"])
+assert grade_ok(c["before"],c["good"])
+assert not grade_ok(c["before"],c["bad"])
+assert c["before"]["mean_luma"]!=c["good"]["mean_luma"] # grade need not match averages
+
+v=advanced["vfx"]
+phases=v["phases"]
+assert phases[0][1]==0 and phases[-1][2]==72
+assert all(a[2]==b[1] and a[2]>a[1] for a,b in zip(phases,phases[1:]))
+def phase_at(frame): return next((name for name,lo,hi in phases if lo<=frame<hi),None)
+assert phase_at(v["release_frame"])=="release"
+assert phase_at(v["cut_frame"])=="propagation"
+assert v["right_shot"]["phase"]==phase_at(v["cut_frame"]) and v["right_shot"]["emitter"]==v["emitter"]
+assert v["wrong_shot"]["phase"]!=phase_at(v["cut_frame"])
+assert v["audio_peak"]==v["release_frame"]
+
+def fov(width,lens): return math.degrees(2*math.atan(width/(2*lens)))
+cam=advanced["camera"]
+assert abs(fov(cam["sensor_width"],35)-54.432)<.01
+assert abs(fov(cam["sensor_width"],70)-28.842)<.02
+assert 35/3==70/6 # centered subject, pinhole scale f / distance
+assert 35/(3+4) < 70/(6+4) # background 4 m behind subject increases in scale
+print("PASS: advanced workflow fixtures — seam timing, identity, knowledge, grade, VFX cut and camera optics.")

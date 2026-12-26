@@ -1,0 +1,148 @@
+{
+  "stitching": {
+    "fps": 24,
+    "sample_rate": 48000,
+    "source_ranges": [
+      [
+        0,
+        120
+      ],
+      [
+        0,
+        96
+      ]
+    ],
+    "overlap": [
+      [
+        102,
+        120
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "keep_ranges": [
+      [
+        0,
+        120
+      ],
+      [
+        18,
+        96
+      ]
+    ],
+    "expected_frames": 198
+  },
+  "identity": {
+    "before": {
+      "entity_id": "caretaker",
+      "revision": 1,
+      "scar_side": "anatomical-left",
+      "screen_side": "right"
+    },
+    "good": {
+      "entity_id": "caretaker",
+      "revision": 1,
+      "scar_side": "anatomical-left",
+      "screen_side": "left"
+    },
+    "bad": {
+      "entity_id": "caretaker",
+      "revision": 1,
+      "scar_side": "anatomical-right",
+      "screen_side": "left"
+    }
+  },
+  "personality": {
+    "good": {
+      "known_facts": [
+        "ribbon moved"
+      ],
+      "used_facts": [
+        "ribbon moved"
+      ],
+      "trust_before": "cautious",
+      "trust_after": "cautious"
+    },
+    "bad": {
+      "known_facts": [
+        "ribbon moved"
+      ],
+      "used_facts": [
+        "secret identity"
+      ],
+      "trust_before": "cautious",
+      "trust_after": "unconditional"
+    }
+  },
+  "grading": {
+    "before": {
+      "lighting_anchor": "sunny",
+      "look_id": "daylight",
+      "scarf_hue": "red",
+      "mean_luma": 0.53
+    },
+    "good": {
+      "lighting_anchor": "sunny",
+      "look_id": "daylight",
+      "scarf_hue": "red",
+      "mean_luma": 0.46
+    },
+    "bad": {
+      "lighting_anchor": "sunny",
+      "look_id": "night",
+      "scarf_hue": "cyan",
+      "mean_luma": 0.18
+    }
+  },
+  "vfx": {
+    "emitter": "lantern-01",
+    "phases": [
+      [
+        "prepare",
+        0,
+        18
+      ],
+      [
+        "charge",
+        18,
+        30
+      ],
+      [
+        "hold",
+        30,
+        36
+      ],
+      [
+        "release",
+        36,
+        37
+      ],
+      [
+        "propagation",
+        37,
+        54
+      ],
+      [
+        "decay",
+        54,
+        72
+      ]
+    ],
+    "release_frame": 36,
+    "cut_frame": 45,
+    "audio_peak": 36,
+    "right_shot": {
+      "phase": "propagation",
+      "emitter": "lantern-01"
+    },
+    "wrong_shot": {
+      "phase": "release",
+      "emitter": "lantern-01"
+    }
+  },
+  "camera": {
+    "sensor_width": 36
+  }
+}
