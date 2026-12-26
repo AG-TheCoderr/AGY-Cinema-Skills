@@ -1,0 +1,40 @@
+{
+  "cut": {
+    "end": [
+      0,
+      0.2,
+      2
+    ],
+    "good_start": [
+      0,
+      0.2,
+      2
+    ],
+    "bad_start": [
+      2,
+      0.2,
+      0
+    ]
+  },
+  "audio": {
+    "good": [
+      {
+        "role": "NARRATOR",
+        "speaker": "narrator",
+        "lip_sync": null
+      },
+      {
+        "role": "DIALOGUE",
+        "speaker": "reader",
+        "lip_sync": "reader"
+      }
+    ],
+    "bad": [
+      {
+        "role": "NARRATOR",
+        "speaker": "narrator",
+        "lip_sync": "reader"
+      }
+    ]
+  }
+}

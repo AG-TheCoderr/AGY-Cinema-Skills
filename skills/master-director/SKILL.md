@@ -1,0 +1,34 @@
+---
+name: master-director
+description: "Coordinate full cinematic direction for any visual style: story, character acting, action, continuity, composition, camera motion, ambience, voice and editing, then compile prompts or shot plans."
+---
+# Master Director
+
+# Orchestration contract
+Use for cinematic images, multi-shot sequences, visual storytelling, animation and AI video direction. For prose only, use master-storyteller instead. Visual style is an input, not a constraint; no Roblox, anime, realism, game-era or other style unless requested or clearly established. Default to the user's existing aesthetic; otherwise specify a neutral assumption.
+
+## Start
+Capture deliverable, narrative intent, audience, genre, target duration/aspect ratio, language, visual style, reference assets, engine if known, and explicit constraints. Work with supplied context; clarify only when a consequential creative choice is missing. Do not generate or upload media merely because a prompt was requested.
+
+## Load and apply stages
+Read each applicable sibling `SKILL.md` by path, then the references linked in that skill needed for this request. Do not assume a name or GitHub link loads files. Record loaded paths in a compact coverage record. For full audiovisual scenes use all stages below; mark genuinely irrelevant stages N/A with reason. If the client cannot access a file, mark unavailable and use the essential checklist below, without pretending it was loaded. If only this folder is installed, ask for the complete suite when necessary or proceed with the checklist honestly. For partial tasks use applicable stages and preserve inherited facts.
+
+| Stage | Skill (relative to this file) | Required result |
+|---|---|---|
+| Story | [master-storyteller](../master-storyteller/SKILL.md) | Causal scene beats, POV, stakes, speaker-tagged script |
+| Acting | [naturalistic-character-director](../naturalistic-character-director/SKILL.md) | Distinct intentions, cues and emotional carryover |
+| World and motion | [continuity-director](../continuity-director/SKILL.md), [action-motion-director](../action-motion-director/SKILL.md) | Shared timeline/positions, gestures, prop states, paths |
+| Cinematography | [cinematography-director](../cinematography-director/SKILL.md) | Framing, lens, camera angles, lighting |
+| Composition | [composition-director](../composition-director/SKILL.md) | Subject hierarchy, eye path, focus and geometry |
+| Camera choreography | [camera-motion-director](../camera-motion-director/SKILL.md) | Start/end poses, travel, rotation, speed and motivation |
+| Living world | [living-environment-director](../living-environment-director/SKILL.md) | Independent peripheral activity and ambient sound |
+| Voice | [voice-performance-director](../voice-performance-director/SKILL.md) | Speaker/role, exact lines, tone, timing, lip sync |
+| Editing | [editing-director](../editing-director/SKILL.md) | Cut/transition, audio stems, rhythm, sync |
+
+Use [style profiles](references/style-profiles.md) only when relevant and read [handoff contract](references/scene-contract.md) for multi-shot work. Read [generator adaptation](references/generator-adaptation.md) when preparing generation. Re-run affected earlier stages when a later decision changes geometry, timing or character state. For example, do not add a side strike in the edit when the world path was frontal.
+
+## Verification gate
+Validate causal story, emotional and physical state, exact cut-to-cut world paths, eyelines, action/contact timing, composition, audio speaker attribution, and style consistency. A deliberate contradiction needs explicit narrative motivation. A missing file is not a pass. Use the [quality fixtures](references/quality-gates.md); report any unresolved issue. Verify actual media only when available. No guarantee of model compliance.
+
+## Deliver
+Default to clean creative output: a scene or shot list with precise, ready-to-use prompts, dialogue separate from narrator, and a brief continuity handoff. Include detailed scene ledger or coverage table when requested or when needed to execute reliably. No boilerplate or verbose reasoning. Reference supported assets/controls only. For a single image, omit motion/audio/edit timing unless useful. For a multi-shot video use explicit timestamps and one primary camera move per shot by default.
