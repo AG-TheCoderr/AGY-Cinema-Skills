@@ -26,10 +26,10 @@ Keep the entire `skills/` directory together when importing into an Agent Skills
 
 A link alone does not guarantee repository access, skill discovery or instruction adherence. This is portable Markdown guidance, not a verified integration with any vendor's generation engine. Private repos require access; upload a ZIP or relevant files to a client that cannot read the repository.
 
-For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once. A client may still truncate or ignore context; request a coverage report.
+For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once, including the expanded style library. To reduce context usage, include only selected detailed styles: `python3 tools/build_bundle.py --output cinema-skills.md --style folk-horror-daylight-dread --style atmospheric-slow-cinema`. All 11 departments and the seven base profiles remain included. Use `--list-styles` to see IDs. A client may still truncate or ignore context; request a coverage report.
 
 ## Styles
-[Optional profiles](skills/master-director/references/style-profiles.md) cover live-action, anime, stylized 3D, PS2-era game, Roblox-inspired, stop-motion and motion graphics. Other styles can be defined from the brief. Style does not change spatial or audio-role continuity.
+[Browse the style library](skills/master-director/references/style-profiles.md): seven original base profiles plus 100 detailed profiles in ten categories (107 options). Each entry separates visual language, direction/motion, sound, negative constraints and optional combinations. Select the relevant files rather than loading the entire catalog; combine compatible axes, e.g. PS2 + folk horror + slow cinema, without automatically adding CRT. Style never overrides spatial or audio-role continuity. Other styles may be defined from the brief.
 
 ## Validation
 Run `python3 tests/validate.py` to check entrypoint names, descriptions, linked local files and deterministic example data for world-space and voice continuity. [Quality fixtures](skills/master-director/references/quality-gates.md) describe behavioral evaluations. Static validation is not proof that a particular AI follows every rule or can render video.
