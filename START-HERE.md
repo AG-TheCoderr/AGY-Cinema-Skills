@@ -35,9 +35,10 @@ Use these checkpoints as a dependency-aware order. Story, identity and scene set
 | Action & time | World trajectories, simultaneous motion, physics, pose cadence, temporal/retime map, contact and reaction cues |
 | Cinematography | Motivated camera/position/FOV/zoom/lens, subject hierarchy, composition, occlusion and framing; color intent and effect planning |
 | Audio, ambience and VFX | Speaker labels/timing, independent background activity, effect IDs/lifecycle/anchors, synchronized sound; shared world-time and output-time mapping |
+| Reference asset preflight | Actual asset IDs, approved plates, versioned identity/state, role authority, selected frontend/model capability and limits |
 | Shot compilation | Compact positive time-ordered prompt, identity/prop locks, scene-state anchors, camera/visual style, planned start/end state and verification targets; use only supported engine inputs |
-| Generate/review | If authorized and media tools are available, generate each manageable clip and inspect actual start, important intermediate events and end. Reject/revise failures before using clip as a continuation; otherwise label planned/unverified. |
-| Assembly & delivery | Measured overlap removal, EDL and cue alignment, shot grading, final visual/audio review and actual export check when supported |
+| Generate/review | If authorized and media tools are available, record job/take/dependencies, then generate each manageable clip and inspect actual start, important intermediate events and end. Reject/revise failures before using clip as a continuation; otherwise label planned/unverified. |
+| Take selection & assembly | Accepted retained boundaries, selected take manifest, measured overlap removal, EDL and cue alignment, shot grading, final visual/audio review and actual export check when supported |
 
 ## 4. Hard consistency and acceptance gate
 
@@ -53,6 +54,8 @@ For every proposed or generated clip, check:
 ## 5. Continue through the project
 
 Carry forward a compact project snapshot: user constraints and overrides, selected profile IDs, character and prop identity revisions, current scene manifest, causal event ledger, coverage status, accepted clip IDs/end states, EDL or planned timeline, unresolved issues. Re-read relevant skills if context is missing, new scene begins or the user changes direction. The workflow stays the default for this project unless the user explicitly changes it. It does not silently become a permanent setting across unrelated projects or override a higher-priority instruction.
+
+For provider or Flow workflows use Model Adaptation and Production Orchestration; regular Gemini skill import is not a connected video renderer. For education use Explainer Design; for voice pronunciation use the relevant audio reference. [Adaptation source credits](third-party/SOURCES.md).
 
 Keep production notes concise; show the user the useful creative deliverable, status and necessary unresolved issues. When they ask for full details, provide the appropriate ledgers/shot plan. Instructions and deterministic fixtures guide the process, but no repository can guarantee a model will read links, execute controls, adhere to every constraint or generate a physically accurate video. Verify actual behavior and results rather than self-reported compliance.
 

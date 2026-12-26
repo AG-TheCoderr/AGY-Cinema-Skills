@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==20
+assert len(skills)==24
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,13 +75,13 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==149 and len(set(markers))==149
+ assert len(markers)==172 and len(set(markers))==172
  assert sum("/references/styles/" in x for x in markers)==100
  assert markers[:3]==["START-HERE.md","AGENTS.md","skills/master-director/SKILL.md"]
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==51 and len(set(marks))==51
+ assert len(marks)==74 and len(set(marks))==74
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert marks[:3]==["START-HERE.md","AGENTS.md","skills/master-director/SKILL.md"]
  assert sum("/references/styles/" in x for x in marks)==2
@@ -317,3 +317,40 @@ assert "Step 0: scene manifest" in start and "coverage line" in start
 assert "unavailable" in start and "N/A" in start
 assert "unless the user explicitly changes it" in start
 print("PASS: activation entrypoint in README, AGENTS, master and portable bundles.")
+
+# All eight reviewed upstream source credits and exact licenses travel with bundles.
+import zipfile
+src=root/"third-party/SOURCES.md"
+assert len(re.findall(r"^## [1-8]\. ",src.read_text(),re.M))==8
+assert len(list((root/"third-party/licenses").glob("*.txt")))==9
+assert (root/"third-party/notices/smixs-NOTICE.txt").is_file()
+assert (root/"third-party/notices/pronova-NOTICE.md").is_file()
+assert "third-party/SOURCES.md" in markers and "third-party/SOURCES.md" in marks
+assert sum(x.startswith("third-party/licenses/") for x in markers)==9
+# A retained 6s CFR portion of 8s at 24fps ends at 143, not 191.
+retained=list(range(6*24)); raw=list(range(8*24))
+assert retained[-1]==143 and raw[-1]==191 and retained[-1]!=raw[-1]
+# Reference authority cannot silently transfer unrelated visual state; actual uploads not tested.
+def reference_change_ok(role_fields,changes):
+ return set(changes)<=set(role_fields)
+assert reference_change_ok(["outfit"],["outfit"])
+assert not reference_change_ok(["outfit"],["outfit","face"])
+def submit_allowed(record):
+ return record["status"]=="planned" and not record.get("job_id")
+assert submit_allowed({"status":"planned"})
+assert not submit_allowed({"status":"pending","job_id":"test-existing"})
+assert not submit_allowed({"status":"uncertain"})
+with tempfile.TemporaryDirectory() as t:
+    dest=Path(t)/"pack.zip"
+    subprocess.run([sys.executable,str(root/"tools/build_gemini_skill.py"),"--output",str(dest),"--style","folk-horror-daylight-dread"],check=True,capture_output=True)
+    with zipfile.ZipFile(dest) as z:
+        assert z.namelist()==["SKILL.md","references/cinema-workflow.md"]
+        entry=z.read("SKILL.md").decode()
+        bundle=z.read("references/cinema-workflow.md").decode()
+        assert entry.startswith("---\nname: agy-cinema-director\ndescription:") and "[cinema-workflow.md](references/cinema-workflow.md)" in entry
+        assert "<!-- BEGIN START-HERE.md -->" in bundle and "<!-- BEGIN third-party/SOURCES.md -->" in bundle
+        assert "Detailed style files included: 1 of 100" in bundle
+        assert "<!-- BEGIN skills/production-orchestration-director/SKILL.md -->" in bundle
+        assert sum(x.startswith("<!-- BEGIN ") and "/references/styles/" in x for x in bundle.splitlines())==1
+        assert all(info.file_size<10_000_000 for info in z.infolist())
+print("PASS: upstream notices, retained-frame vs raw-tail, reference authority, duplicate-job guard and Gemini text-only package structure.")

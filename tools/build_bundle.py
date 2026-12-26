@@ -25,10 +25,11 @@ for folder in sorted((ROOT / "skills").iterdir()):
     if folder == master or not folder.is_dir():
         continue
     paths += [folder / "SKILL.md", *sorted((folder / "references").rglob("*.md"))]
+paths += [ROOT / "third-party/SOURCES.md", *sorted((ROOT / "third-party/notices").iterdir()), *sorted((ROOT / "third-party/licenses").iterdir())]
 assert len(paths) == len(set(paths)) and all(p.is_file() for p in paths)
 parts = [
     "# AGY Cinema Skills — portable bundle\n",
-    "Activation guide, repository instructions, all twenty skill entrypoints and relevant references follow. Read START-HERE.md and AGENTS.md, then Master Director "
+    "Activation guide, repository instructions, all twenty-four skill entrypoints and relevant references follow. Read START-HERE.md and AGENTS.md, then Master Director "
     "for a full visual sequence or select an appropriate department for narrow tasks. "
     "Internal links refer to sections identified by their repository paths below. "
     "Apply only relevant stages and record coverage; do not assume the client retained "

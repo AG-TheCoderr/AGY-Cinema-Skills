@@ -1,6 +1,6 @@
 # AGY Cinema Skills
 
-A style-independent AI storytelling and filmmaking toolkit, adapted and reorganized from the supplied AI Cinema & Storytelling Skills pack. Twenty modular skills share one directing workflow so shots, character behavior, voice, composition, physical space and edits agree.
+A style-independent AI storytelling and filmmaking toolkit, adapted and reorganized from the supplied AI Cinema & Storytelling Skills pack. Twenty-four modular skills share one directing workflow so shots, character behavior, voice, composition, physical space and edits agree.
 
 **AI agents and creators: [START HERE → Activate the workflow](START-HERE.md)** · [Master Director](skills/master-director/SKILL.md) · [Story writing](skills/master-storyteller/SKILL.md)
 
@@ -16,12 +16,16 @@ When this repository is supplied as a filmmaking skill pack, begin by reading ST
 - [Composition Director](skills/composition-director/SKILL.md)
 - [Continuity Director](skills/continuity-director/SKILL.md)
 - [Editing Director](skills/editing-director/SKILL.md)
+- [Explainer Design Director](skills/explainer-design-director/SKILL.md)
 - [Frame Animation Director](skills/frame-animation-director/SKILL.md)
 - [Living Environment Director](skills/living-environment-director/SKILL.md)
 - [Master Director](skills/master-director/SKILL.md)
 - [Master Storyteller](skills/master-storyteller/SKILL.md)
+- [Model Adaptation Director](skills/model-adaptation-director/SKILL.md)
 - [Naturalistic Character Director](skills/naturalistic-character-director/SKILL.md)
 - [Personality & Continuity Director](skills/personality-continuity-director/SKILL.md)
+- [Production Orchestration Director](skills/production-orchestration-director/SKILL.md)
+- [Reference Asset Director](skills/reference-asset-director/SKILL.md)
 - [Spatial Physics Director](skills/spatial-physics-director/SKILL.md)
 - [Temporal Pacing Director](skills/temporal-pacing-director/SKILL.md)
 - [VFX & Particle Effects Director](skills/vfx-effects-director/SKILL.md)
@@ -37,7 +41,15 @@ Keep the entire `skills/` directory together when importing into an Agent Skills
 
 A link alone does not guarantee repository access, skill discovery or instruction adherence. This is portable Markdown guidance, not a verified integration with any vendor's generation engine. Private repos require access; upload a ZIP or relevant files to a client that cannot read the repository.
 
-For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once, including the expanded style library. To reduce context usage, include only selected detailed styles: `python3 tools/build_bundle.py --output cinema-skills.md --style folk-horror-daylight-dread --style atmospheric-slow-cinema`. All 20 departments and the seven base profiles remain included. Use `--list-styles` to see IDs. A client may still truncate or ignore context; request a coverage report.
+For a chat without repository browsing, build one portable context file with `python3 tools/build_bundle.py --output cinema-skills.md` and upload it. This bundles all entrypoints and their references exactly once, including the expanded style library. To reduce context usage, include only selected detailed styles: `python3 tools/build_bundle.py --output cinema-skills.md --style folk-horror-daylight-dread --style atmospheric-slow-cinema`. All 24 departments and the seven base profiles remain included. Use `--list-styles` to see IDs. A client may still truncate or ignore context; request a coverage report.
+
+## Gemini Apps native skill import
+
+On a computer, build the single-skill package with `python3 tools/build_gemini_skill.py --output agy-cinema-director.zip`. Use optional repeated `--style ID` arguments for a lean style selection. The ZIP contains one root SKILL.md and a compiled Markdown reference (all applicable skills and selected style bodies), no scripts, account connection or API secrets. On the Gemini web app, if the Skills feature is available, use Customize → Skills → Create → Upload and select this ZIP. Explicitly invoke the skill for the project. See [Google's skill import guide](https://support.google.com/gemini/answer/18977944). Native skill import is a reusable guidance layer, not direct Flow/Veo API access or proof of model adherence. For Gemini without Skills, use Import Code or attach the Markdown bundle.
+
+## Reviewed upstream production skills
+
+Eight public repositories were reviewed and their video, visual asset, provider, workflow, speech/QA and explainer techniques reorganized into four AGY specialists and related references. [See pinned sources, credits and licenses](third-party/SOURCES.md). No upstream scripts or media are copied, provider-specific claims must be verified, and AGY's world-state invariants remain authoritative.
 
 ## Advanced workflows
 - **Generated clip assembly:** inspect overlap, remove only duplicated timeline material, preserve speech and effect timing, output a reversible EDL.

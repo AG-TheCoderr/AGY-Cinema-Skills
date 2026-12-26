@@ -1,0 +1,14 @@
+# Model-aware prompt compilation
+
+Capability record: provider/frontend/model/version, verified input modes, ref types/counts and role combinations, runtime, aspect/size, camera options, native audio, edit/extension and cost, known unknowns, evidence/date. Check live docs/tool for syntax or controls; don't infer universal duration/size/reference limits from another version/frontend.
+
+- Start-image prompt: frame composition, identity/current prop state, optics, lighting/style, action-readiness. Motion prompt: what changes chronologically, trajectories, camera, environment, sound, outgoing state; keep all else stable. Text-to-video is also valid.
+- One readable narrative beat per manageable clip, not necessarily one moving actor. Use coordinated actor and peripheral action, relevant state locks and explicit continuous take versus cut. Use actual dialogue quoted by speaker; narration/ambience/SFX distinct. Never read labels or stage directions aloud.
+- Use actual reference assets in authorized input roles. Layout/graybox transfers geometry and path, not placeholder material; motion transfer only approved movement, never unrelated identity, wardrobe, voices or music. Independent shots must inherit state rather than assume model memory.
+- Veo/Flow-like: concise observable camera + subject + action + context + style + timed sound, specific negative constraints expressed positively or supported field. Do not assume JSON or exact duration field.
+- Kling-like: bind individual subject/element roles where supported; explicit motion control agrees with prompt. Seedance-like: verified multimodal slot tokens, clear first/last/identity motion roles, hard cuts distinct from continuous motion; no invented syntax.
+- Edit: localize requested time and attribute, source video anchors unchanged identity/geometry/cuts/audio. Verify no collateral drift. Extension: actual accepted boundary state, don't restart motion. New angle needs coherent new viewpoint, not same image. Explicit backward/prequel extension cannot introduce future states early.
+- If reference/time limits prevent one shot, split with valid durations and meaningful state handoff; preserve total intended runtime or propose revision. Don't silently increase or change provider.
+- Compress by retaining world/identity/prop/contact, event timing, framing, required style and audio; remove redundant adjectives. Fix earliest failed dependency (bad plate, role conflict, excessive action, duration, view or audio drift) rather than pile on negative terms. Preserve intentional holds and accepted originals. Diagnose one affected layer and re-review. Label actual media evidence separately.
+
+Adapted and rewritten from Serge Shima — [github.com/smixs/visual-skills](https://github.com/smixs/visual-skills) (CC BY 4.0), Aditya Raj (MIT), leynos (ISC) and zlbigger (MIT original materials). [Pinned sources/licenses](../../../third-party/SOURCES.md).
