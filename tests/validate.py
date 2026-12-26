@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==16
+assert len(skills)==17
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,12 +75,12 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==138 and len(set(markers))==138
+ assert len(markers)==140 and len(set(markers))==140
  assert sum("/references/styles/" in x for x in markers)==100
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==40 and len(set(marks))==40
+ assert len(marks)==42 and len(set(marks))==42
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
@@ -154,3 +154,28 @@ assert abs(fov(cam["sensor_width"],70)-28.842)<.02
 assert 35/3==70/6 # centered subject, pinhole scale f / distance
 assert 35/(3+4) < 70/(6+4) # background 4 m behind subject increases in scale
 print("PASS: advanced workflow fixtures — seam timing, identity, knowledge, grade, VFX cut and camera optics.")
+
+# Time and pose cadence are separate: same one-second output, different poses.
+from fractions import Fraction
+fps=24
+ones=[i for i in range(fps)]
+twos=[i//2 for i in range(fps)]
+threes=[i//3 for i in range(fps)]
+assert len(ones)==len(twos)==len(threes)==fps
+assert [len(set(x)) for x in (ones,twos,threes)]==[24,12,8]
+assert all(twos[i]==twos[i+1] for i in range(0,fps,2))
+assert Fraction(len(twos),fps)==1
+# A time map with same duration as source does not imply unchanged event timestamps.
+segments=[(Fraction(0),Fraction(1),Fraction(0),Fraction(1)),(Fraction(1),Fraction(2),Fraction(1),Fraction(3)),(Fraction(2),Fraction(4),Fraction(3),Fraction(4))]
+assert all(a[1]==b[0] and a[3]==b[2] for a,b in zip(segments,segments[1:]))
+def map_event(source):
+ for out_a,out_b,src_a,src_b in segments:
+  if src_a<=source<src_b:
+   return out_a+(source-src_a)*(out_b-out_a)/(src_b-src_a)
+ raise ValueError("outside half-open source")
+assert map_event(Fraction(2))==Fraction(3,2)
+assert map_event(Fraction(7,2))==3
+assert map_event(Fraction(3))==2
+assert [Fraction(s[3]-s[2],s[1]-s[0]) for s in segments]==[1,2,Fraction(1,2)]
+assert segments[-1][1]==segments[-1][3]==4
+print("PASS: temporal fixtures — pose cadence, unchanged delivery duration, retime boundaries and intermediate cue mapping.")

@@ -19,3 +19,5 @@ A plan may pass geometry and attribution checks without proof of render quality.
 13. Camera: for hypothetical 36 mm horizontal active sensor, fixed camera 35→70 mm changes FOV ~54.4°→28.8°, not perspective; retreat 3→6m while 35→70 keeps f/z constant and changes background scale. Fixed-position pan cannot reveal an actually occluded object; move laterally or cut. Review starts/midpoints/ends, not only a hero still.
 
 Apply tests to actual output when accessible. Repository fixture math verifies contracts, not AI adherence, rendered grading or edited media.
+
+14. Temporal pacing: 24fps output on twos holds each pose two frames; 24 frames last 1s whether animated on ones or twos (24 vs 12 distinct pose opportunities). Camera may remain on ones. Preserve intended pose repetitions, and distinguish skip from retime. A 4s source map [0,1) at 1x, [1,2) at 2x, [2,4) at 0.5x ends at 4s but source event 2s maps to output 1.5s and event 3.5s to output 3s. Preserve held contact and remap VFX, sound, text and lip-sync; do not interpolate across a cut. Actual output review is required to verify achieved frame cadence.

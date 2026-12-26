@@ -14,3 +14,5 @@ Use when assembling separately generated scenes, extending clips or repairing se
 6. When media and tools actually exist, render, inspect seam frames, listen to audio at normal speed, and verify exported duration and format. Otherwise deliver a proposed EDL and clearly mark measurements unavailable.
 
 Return clip order, original/final durations, retained and removed ranges with reasons, destination ranges, visual/audio transition durations, confidence and unresolved differences. Never claim overlap detected, footage removed or playback validated without accessing the source and result.
+
+For motivated beat speed, deliberate pose holds/cadence, speed curves and source/output cue remapping, use [temporal pacing](../temporal-pacing-director/SKILL.md). Preserve intentional repetitions and distinguish presentation timing from physical action.
