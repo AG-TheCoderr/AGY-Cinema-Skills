@@ -2,7 +2,7 @@ from pathlib import Path
 import re, json, math
 root=Path(__file__).resolve().parents[1]
 skills=sorted(root.glob("skills/*/SKILL.md"))
-assert len(skills)==18
+assert len(skills)==19
 for p in skills:
  front=p.read_text().split("---",2)[1]
  assert re.search(r"^name: "+re.escape(p.parent.name)+r"$",front,re.M)
@@ -75,12 +75,12 @@ with tempfile.TemporaryDirectory() as temp:
  subprocess.run(cmd,check=True,capture_output=True)
  full=dst.read_text()
  markers=re.findall(r"<!-- BEGIN (.*?) -->",full)
- assert len(markers)==142 and len(set(markers))==142
+ assert len(markers)==144 and len(set(markers))==144
  assert sum("/references/styles/" in x for x in markers)==100
  subprocess.run(cmd+["--style","folk-horror-daylight-dread","--style","atmospheric-slow-cinema","--style","folk-horror-daylight-dread"],check=True,capture_output=True)
  partial=dst.read_text()
  marks=re.findall(r"<!-- BEGIN (.*?) -->",partial)
- assert len(marks)==44 and len(set(marks))==44
+ assert len(marks)==46 and len(set(marks))==46
  assert all(str(p.relative_to(root)) in marks for p in skills)
  assert sum("/references/styles/" in x for x in marks)==2
  assert any(x.endswith("/folk-horror-daylight-dread.md") for x in marks)
@@ -200,3 +200,27 @@ bad_hand=hand.copy()
 bad_hand[12]+=.1
 assert not contact_ok(bad_hand,mug,8,24)
 print("PASS: frame animation — 24-frame exact exposures, independent layer cadence and synthetic grip alignment.")
+
+# Fictional parallel choreography fixture; verify clocks, contact and continuity.
+actors={"A":{"active":(8,30),"prop":"P-A"},"B":{"active":(10,32),"prop":"P-B"}}
+def shared_frames(a,b):
+ return max(0,min(a[1],b[1])-max(a[0],b[0]))
+assert shared_frames(actors["A"]["active"],actors["B"]["active"])>0
+assert shared_frames((8,16),(16,24))==0 # unwanted turn-based waiting control
+contact={"id":"C1","time":18,"kind":"contact","points":((0,.9,0),(0,.9,0)),"props":("P-A","P-B"),"sound":18,"vfx":18}
+def valid_contact(event,actors):
+ return (event["kind"]=="contact" and math.dist(*event["points"])<1e-6
+         and all(x["active"][0]<=event["time"]<x["active"][1] for x in actors.values())
+         and event["props"]==tuple(x["prop"] for x in actors.values())
+         and event["sound"]==event["vfx"]==event["time"])
+assert valid_contact(contact,actors)
+assert not valid_contact({**contact,"points":((0,.9,0),(.2,.9,0))},actors)
+assert not valid_contact({**contact,"sound":19},actors)
+def handoff_ok(left,right):
+ return all(left[k]==right[k] for k in ("world_frame","props","positions","motion","past_events"))
+left={"world_frame":23,"props":("P-A","P-B"),"positions":((-1,0,0),(1,0,0)),"motion":((-.1,0,0),(.1,0,0)),"past_events":("C1",)}
+right={**left,"view":"profile"}
+assert handoff_ok(left,right)
+assert not handoff_ok(left,{**right,"props":("P-B","P-A")})
+assert not handoff_ok(left,{**right,"past_events":("C1","C1")})
+print("PASS: combat choreography contract — overlapping actor tracks, shared contact, sync and world handoff.")

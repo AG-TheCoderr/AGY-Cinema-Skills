@@ -16,3 +16,5 @@ Read [temporal decisions and frame cadence](references/temporal-decisions.md). F
 6. Verify the beginning, transition, accent and end at normal playback and frame-step if media exists; check readability, intended motion and audio timing, no accidental repeats or skips. If only prompting, return an observable timed direction and state which controls/render are unverified.
 
 Deliver temporal beat sheet, key poses/cadence, shot or layer timing maps, audio/effect cue adjustments, motion rationale and planned/measured/rendered/reviewed status.
+
+For fictional fight exchanges coordinate the timing map with [Combat Choreography Director](../combat-choreography-director/SKILL.md); keep overlapping actor tracks and contact cues synchronized.
